@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Profile</title>
+  <style>
+    :root{
+      --card-width: 720px;
+      --accent: #0a66ff;
+      --bg-start: #f3f7f9;
+      --bg-end: #dff0ff;
+      --card-bg: #ffffff;
+      --text: #222;
+      --muted: #666;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--text);
+      background: linear-gradient(90deg,var(--bg-start),var(--bg-end));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow: 0 8px 20px rgba(18,35,65,0.08);
+      padding:48px 56px;
+      text-align:center;
+      position:relative;
+    }
+
+    @media (max-width:760px){
+      .card{ padding:32px 20px; border-radius:10px; }
+    }
+
+    h1{
+      margin:0 0 24px 0;
+      font-size:36px;
+      letter-spacing:0.4px;
+      font-weight:700;
+    }
+
+    .avatar-wrap{
+      display:flex;
+      justify-content:center;
+      margin-bottom:28px;
+    }
+    .avatar{
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      padding:6px;
+      background: linear-gradient(180deg, rgba(10,102,255,0.14), rgba(10,102,255,0.9));
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 18px rgba(10,102,255,0.12);
+    }
+    .avatar img{
+      width:calc(100% - 10px);
+      height:calc(100% - 10px);
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+      border:4px solid white;
+    }
+
+    h2.section{
+      margin:10px 0 18px;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .about {
+      max-width:520px;
+      margin:0 auto 18px;
+      text-align:left;
+      line-height:1.8;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .label { font-weight:700; color:var(--text); margin-right:6px; }
+
+    .resume-actions{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .btn {
+      display:inline-block;
+      padding:12px 28px;
+      border-radius:10px;
+      background:var(--accent);
+      color:white;
+      font-weight:600;
+      text-decoration:none;
+      box-shadow: 0 6px 14px rgba(10,102,255,0.18);
+      border: none;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      font-size:16px;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--text);
+      border:1px solid #e5e8ee;
+      margin-left:12px;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 id="profile-title">My Profile</h1>
+
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img src="myphoto.jpg" alt="Profile photo">
+        </div>
+      </div>
+
+      <h2 class="section">About Me</h2>
+
+      <div class="about">
+        <div><span class="label">Name:</span> TEJAS VAGARE</div>
+        <div><span class="label">Usn:</span> 2MM23CS083</div>
+        <div><span class="label">Course:</span> B.E. Computer Science Engineering</div>
+        <div><span class="label">College:</span> Maratha Mandal Engineering College</div>
+      </div>
+
+      <div class="resume-actions">
+        <button class="btn" id="viewResume">View Resume</button>
+        <button class="btn secondary" id="downloadResume">Download</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Connect your uploaded PDF file
+    const resumePath = "Teja22.pdf";
+
+    document.getElementById('viewResume').addEventListener('click', function() {
+      window.open(resumePath, '_blank');
+    });
+
+    document.getElementById('downloadResume').addEventListener('click', function() {
+      const a = document.createElement('a');
+      a.href = resumePath;
+      a.download = 'Tejas_Vagare_Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  </script>
+</body>
+</html>
